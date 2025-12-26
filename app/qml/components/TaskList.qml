@@ -76,11 +76,6 @@ Item {
                     anchors.margins: 12
                     spacing: 10
 
-                    CheckBox {
-                        checked: completed
-                        onClicked: taskStore.toggleTask(taskId)
-                    }
-
                     // Title / Edit field
                     Item {
                         Layout.fillWidth: true
@@ -134,6 +129,12 @@ Item {
                         text: "Delete"
                         onClicked: taskStore.deleteTask(taskId)
                     }
+
+                    Button {
+                        text: completed ? "Undone" : "Done"
+                        onClicked: taskStore.toggleTask(taskId)
+                    }
+
 
                     Rectangle {
                         width: 10
