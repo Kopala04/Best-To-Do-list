@@ -3,17 +3,19 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Controls.Material
 
+import "../components" as Components
+
 Item {
     id: root
     anchors.fill: parent
+
+    property int pageIndex: 0   // 0 Tasks, 1 History, 2 Stats
 
     RowLayout {
         anchors.fill: parent
         spacing: 0
 
-        // =========================
         // Sidebar
-        // =========================
         Rectangle {
             Layout.preferredWidth: 230
             Layout.fillHeight: true
@@ -38,49 +40,38 @@ Item {
                     font.pixelSize: 11
                 }
 
-                Rectangle {
-                    Layout.fillWidth: true
-                    height: 1
-                    color: "#1f2a44"
-                    opacity: 0.9
-                }
+                Rectangle { Layout.fillWidth: true; height: 1; color: "#1f2a44"; opacity: 0.9 }
 
                 Button {
                     text: "Tasks"
                     Layout.fillWidth: true
-                    highlighted: true
+                    highlighted: root.pageIndex === 0
+                    onClicked: root.pageIndex = 0
                 }
 
                 Button {
                     text: "History"
                     Layout.fillWidth: true
+                    highlighted: root.pageIndex === 1
+                    onClicked: root.pageIndex = 1
                 }
 
                 Button {
                     text: "Stats"
                     Layout.fillWidth: true
+                    highlighted: root.pageIndex === 2
+                    onClicked: root.pageIndex = 2
                 }
 
                 Item { Layout.fillHeight: true }
 
-                Rectangle {
-                    Layout.fillWidth: true
-                    height: 1
-                    color: "#1f2a44"
-                    opacity: 0.9
-                }
+                Rectangle { Layout.fillWidth: true; height: 1; color: "#1f2a44"; opacity: 0.9 }
 
-                Text {
-                    text: "v1.0"
-                    color: "#64748b"
-                    font.pixelSize: 11
-                }
+                Text { text: "v1.0"; color: "#64748b"; font.pixelSize: 11 }
             }
         }
 
-        // =========================
-        // Main Content Area
-        // =========================
+        // Main content
         Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
@@ -104,7 +95,9 @@ Item {
                         anchors.margins: 14
 
                         Text {
-                            text: "Tasks"
+                            text: root.pageIndex === 0 ? "Tasks"
+                                 : root.pageIndex === 1 ? "History"
+                                 : "Stats"
                             color: "white"
                             font.pixelSize: 18
                             font.bold: true
@@ -119,7 +112,7 @@ Item {
                     }
                 }
 
-                // Content slot (placeholder for now)
+                // Page container
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
@@ -127,24 +120,15 @@ Item {
                     color: "#0b1220"
                     border.color: "#1f2a44"
 
-                    Column {
-                        anchors.centerIn: parent
-                        spacing: 10
+                    StackLayout {
+                        id: stack
+                        anchors.fill: parent
+                        anchors.margins: 14
+                        currentIndex: root.pageIndex
 
-                        Text {
-                            text: "Dashboard template loaded ✅"
-                            color: "white"
-                            font.pixelSize: 18
-                            font.bold: true
-                            horizontalAlignment: Text.AlignHCenter
-                        }
-
-                        Text {
-                            text: "Next: we plug TaskList.qml into this content area."
-                            color: "#94a3b8"
-                            font.pixelSize: 12
-                            horizontalAlignment: Text.AlignHCenter
-                        }
+                        Components.TaskList { }
+                        Components.HistoryView { }
+                        Components.StatsView { }
                     }
                 }
             }
