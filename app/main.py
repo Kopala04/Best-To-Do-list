@@ -1,3 +1,8 @@
+import os
+
+os.environ["QSG_RENDER_LOOP"] = "basic"
+os.environ["QSG_INFO"] = "0"
+
 import sys
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine

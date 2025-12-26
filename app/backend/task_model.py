@@ -31,12 +31,11 @@ class TaskModel(QAbstractListModel):
 
     def roleNames(self):
         return {
-            self.ID_ROLE: QByteArray(b"id"),
+            self.ID_ROLE: QByteArray(b"taskId"),
             self.TITLE_ROLE: QByteArray(b"title"),
             self.COMPLETED_ROLE: QByteArray(b"completed"),
             self.PRIORITY_ROLE: QByteArray(b"priority"),
         }
-
     def set_tasks(self, tasks):
         self.beginResetModel()
         self._tasks = tasks
