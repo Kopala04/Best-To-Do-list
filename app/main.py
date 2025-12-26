@@ -2,9 +2,13 @@ import sys
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 from pathlib import Path
+from backend.db import init_db
+
 
 def main():
     app = QGuiApplication(sys.argv)
+    
+    init_db()
 
     engine = QQmlApplicationEngine()
     qml_path = Path(__file__).parent / "qml" / "App.qml"
