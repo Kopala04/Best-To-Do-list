@@ -1,14 +1,21 @@
+import os
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).parents[1] / "todo.db"
+DEFAULT_DB_PATH = Path(__file__).parents[1] / "todo.db"
 
+def _resolve_db_path() -> Path:
+    env = os.environ.get("TODO_DB_PATH")
+    if env:
+        return Path(env)
+    return DEFAULT_DB_PATH
 
 def get_connection():
-    conn = sqlite3.connect(DB_PATH)
+    db_path = _resolve_db_path()
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     return conn
-
 
 def init_db():
     conn = get_connection()
